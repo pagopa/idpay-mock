@@ -63,7 +63,7 @@ public class AnprMockGeneratorServiceImpl implements AnprMockGeneratorService {
                                         .build())
                                 .build())
                         .build())
-                .tipoIndirizzo("3")
+                .tipoIndirizzo("4")
                 .build();
         return AnprResponseDTO.builder()
                 .listaSoggetti(ListaSoggetti.builder()

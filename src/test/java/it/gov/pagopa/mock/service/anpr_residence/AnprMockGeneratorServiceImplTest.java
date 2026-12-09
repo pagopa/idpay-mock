@@ -52,6 +52,7 @@ class AnprMockGeneratorServiceImplTest {
         Assertions.assertNotNull(anprResponseDTO);
         Residenza residenza = anprResponseDTO.getListaSoggetti().getDatiSoggetto().get(0).getResidenza().get(0);
         Assertions.assertNull(residenza.getIndirizzo());
+        Assertions.assertEquals("4", residenza.getTipoIndirizzo());
         Localita localita = residenza.getLocalitaEstera().getIndirizzoEstero().getLocalita();
         Assertions.assertEquals("TIRANA", localita.getDescrizioneLocalita());
         Assertions.assertEquals("ALBANIA", localita.getDescrizioneStato());

@@ -2,6 +2,8 @@ package it.gov.pagopa.mock.service.anpr_residence;
 
 import it.gov.pagopa.mock.dto.anpr.AnprRequestDTO;
 import it.gov.pagopa.mock.dto.anpr.AnprResponseDTO;
+import it.gov.pagopa.mock.dto.anpr.Localita;
+import it.gov.pagopa.mock.dto.anpr.Residenza;
 import it.gov.pagopa.mock.mapper.AnprMapperFaker;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -40,6 +42,20 @@ class AnprMockGeneratorServiceImplTest {
 
         Assertions.assertNull(anprResponseDTO);
 
+    }
+
+    @Test
+    void getForeignResidence(){
+        AnprRequestDTO anprRequestDTO = AnprMapperFaker.mockInstanceBuilder("AAAAAA07A01Z000A");
+        AnprResponseDTO anprResponseDTO = anprMockGeneratorService.getAnprResidence(anprRequestDTO);
+
+        Assertions.assertNotNull(anprResponseDTO);
+        Residenza residenza = anprResponseDTO.getListaSoggetti().getDatiSoggetto().get(0).getResidenza().get(0);
+        Assertions.assertNull(residenza.getIndirizzo());
+        Localita localita = residenza.getLocalitaEstera().getIndirizzoEstero().getLocalita();
+        Assertions.assertEquals("TIRANA", localita.getDescrizioneLocalita());
+        Assertions.assertEquals("ALBANIA", localita.getDescrizioneStato());
+        Assertions.assertEquals("Z100", localita.getCodiceStato());
     }
 
 }

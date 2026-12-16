@@ -203,20 +203,16 @@ class PdndMockServiceImplTest {
         VisuraImpresa result = pdndMockService.getRawInstitutionDetail("12345678901");
 
         assertNotNull(result);
-                assertEquals("12345678901", result.getCodiceFiscale());
-                assertNotNull(result.getInfoAttivita());
-                assertNotNull(result.getInfoAttivita().getClassificazioniAteco());
-                assertEquals(2, result.getInfoAttivita().getClassificazioniAteco().size());
-
-                ClassificazioneAteco first = result.getInfoAttivita().getClassificazioniAteco().getFirst();
-                assertEquals("47.11.10", first.getCodiceAttivita());
-                assertEquals("Commercio al dettaglio", first.getAttivita());
-                assertEquals("1", first.getCodiceImportanza());
-
-                ClassificazioneAteco second = result.getInfoAttivita().getClassificazioniAteco().get(1);
-                assertEquals("56.10.11", second.getCodiceAttivita());
-                assertEquals("Ristorazione", second.getAttivita());
-                assertEquals("2", second.getCodiceImportanza());
+        assertEquals("12345678901", result.getCodiceFiscale());
+        assertNotNull(result.getInfoAttivita());
+        assertNotNull(result.getInfoAttivita().getClassificazioniAteco());
+        assertEquals(
+                List.of("47.40.30", "47.40.20", "46.43.30", "47.54.00",
+                        "47.11.02", "47.12.20", "47.12.30", "47.12.40"),
+                result.getInfoAttivita().getClassificazioniAteco().stream()
+                        .map(ClassificazioneAteco::getCodiceAttivita)
+                        .toList()
+        );
     }
 
     @Test

@@ -222,13 +222,43 @@ public class PdndMockServiceImpl implements PdndMockService {
                 taxCode,
                 new InfoAttivita(List.of(
                         ClassificazioneAteco.builder()
-                                .codiceAttivita("47.11.10")
-                                .attivita("Commercio al dettaglio")
+                                .codiceAttivita("47.40.30")
+                                .attivita("Commercio al dettaglio di apparecchiature radiotelevisive")
                                 .codiceImportanza("1")
                                 .build(),
                         ClassificazioneAteco.builder()
-                                .codiceAttivita("56.10.11")
-                                .attivita("Ristorazione")
+                                .codiceAttivita("47.40.20")
+                                .attivita("Commercio al dettaglio di apparecchiature per telecomunicazioni")
+                                .codiceImportanza("2")
+                                .build(),
+                        ClassificazioneAteco.builder()
+                                .codiceAttivita("46.43.30")
+                                .attivita("Commercio all'ingrosso di apparecchiature radiotelevisive")
+                                .codiceImportanza("2")
+                                .build(),
+                        ClassificazioneAteco.builder()
+                                .codiceAttivita("47.54.00")
+                                .attivita("Commercio al dettaglio di elettrodomestici")
+                                .codiceImportanza("2")
+                                .build(),
+                        ClassificazioneAteco.builder()
+                                .codiceAttivita("47.11.02")
+                                .attivita("Commercio al dettaglio non specializzato con prevalenza di altri prodotti alimentari, bevande e tabacchi")
+                                .codiceImportanza("2")
+                                .build(),
+                        ClassificazioneAteco.builder()
+                                .codiceAttivita("47.12.20")
+                                .attivita("Commercio al dettaglio non specializzato con prevalenza di mobili e articoli per uso domestico")
+                                .codiceImportanza("2")
+                                .build(),
+                        ClassificazioneAteco.builder()
+                                .codiceAttivita("47.12.30")
+                                .attivita("Commercio al dettaglio non specializzato con prevalenza di ferramenta, materiali da costruzione e piante")
+                                .codiceImportanza("2")
+                                .build(),
+                        ClassificazioneAteco.builder()
+                                .codiceAttivita("47.12.40")
+                                .attivita("Commercio al dettaglio non specializzato con prevalenza di cosmetici, articoli di profumeria e detersivi, articoli di cancelleria e giochi")
                                 .codiceImportanza("2")
                                 .build()
                 ))

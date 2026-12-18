@@ -222,6 +222,19 @@ public class PdndMockServiceImpl implements PdndMockService {
                 taxCode,
                 new InfoAttivita(List.of(
                         ClassificazioneAteco.builder()
+                                .codiceAttivita("01.01.01")
+                                .attivita("Commercio al dettaglio di apparecchiature radiotelevisive")
+                                .codiceImportanza("1")
+                                .build()
+                ))
+        );
+    }
+    /*
+    private VisuraImpresa makeDefaultVisura(String taxCode) {
+        return new VisuraImpresa(
+                taxCode,
+                new InfoAttivita(List.of(
+                        ClassificazioneAteco.builder()
                                 .codiceAttivita("47.40.30")
                                 .attivita("Commercio al dettaglio di apparecchiature radiotelevisive")
                                 .codiceImportanza("1")
@@ -264,5 +277,6 @@ public class PdndMockServiceImpl implements PdndMockService {
                 ))
         );
     }
+    */
 
 }
